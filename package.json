@@ -1,0 +1,11 @@
+{
+  "name": "simple-access-waicy-2026",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Accessible step-by-step digital task guide for WAICY 2026",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/smoke-test.js"
+  },
+  "engines": { "node": ">=18" }
+}
