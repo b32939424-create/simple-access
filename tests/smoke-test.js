@@ -1,0 +1,14 @@
+const fs = require("fs");
+const path = require("path");
+const assert = require("assert");
+const root = path.join(__dirname, "..");
+const html = fs.readFileSync(path.join(root,"public/index.html"),"utf8");
+const css = fs.readFileSync(path.join(root,"public/styles.css"),"utf8");
+const js = fs.readFileSync(path.join(root,"public/app.js"),"utf8");
+assert(html.includes('href="./styles.css"'),"Stylesheet must be linked");
+assert(html.includes('src="./app.js"'),"App script must be linked");
+assert(css.includes(".hero") && css.includes("@media"),"Design and responsive rules must exist");
+assert(js.includes("function makePlan") && js.includes("function renderPlan"),"Plan engine must exist");
+assert(js.includes("localStorage"),"Saved plans must use local storage");
+assert(js.includes("function answerQuestion"),"Question helper must exist");
+console.log("Smoke tests passed: 6 checks.");
